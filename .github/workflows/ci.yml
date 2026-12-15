@@ -1,0 +1,25 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install simulators
+        run: sudo apt-get update && sudo apt-get install -y iverilog verilator
+      - name: Python deps
+        run: make venv
+      - name: Golden model tests
+        run: make model-test
+      # Ubuntu's packaged Verilator is older than cocotb 2.x needs, so CI simulates with Icarus.
+      # Locally, Verilator 5.046 is used (make smoke / make unit).
+      - name: cocotb smoke (Icarus)
+        run: make smoke SIM=icarus
+      - name: cocotb unit TBs (Icarus)
+        run: make unit SIM=icarus
+      - name: Lint
+        run: make lint

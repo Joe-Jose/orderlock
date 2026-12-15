@@ -1,0 +1,43 @@
+# Python
+.venv/
+.venv-pd/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Datasets (large, downloaded; see data/README.md)
+data/*
+!data/README.md
+
+# Simulation outputs
+sim_build/
+results.xml
+*.vcd
+*.fst
+*.fst.hier
+*.saif
+coverage.dat
+coverage*.info
+obj_dir/
+dump.*
+
+# Formal
+formal/*/
+
+# Physical design runs (large)
+pd/librelane/runs/
+pd/**/runs/
+
+# Baseline generated sources
+baseline/fft/build/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Tool logs
+results/*.log
+abc.history

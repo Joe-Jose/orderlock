@@ -1,0 +1,9 @@
+[project]
+name = "orderlock"
+version = "0.0.1"
+description = "Speed-locked spectral engine for bearing fault screening: golden model and verification"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["model/tests"]
+pythonpath = ["."]
