@@ -48,6 +48,7 @@ formal:  ## SymbiYosys proofs (needs `sby`; see formal/README.md)
 	@set -e; for f in $(wildcard formal/*.sby); do (cd formal && sby -f $$(basename $$f)); done
 
 PD_VENV    := .venv-pd
+LIBRELANE  := CONTAINERS_CONF_OVERRIDE=$(CURDIR)/pd/librelane/containers.conf $(PD_VENV)/bin/librelane --dockerized
 
 pd-venv:  ## Create .venv-pd with LibreLane (kept separate from the verification venv)
 	python3 -m venv $(PD_VENV)
@@ -55,7 +56,7 @@ pd-venv:  ## Create .venv-pd with LibreLane (kept separate from the verification
 	$(PD_VENV)/bin/pip install librelane
 
 pd-smoke:  ## LibreLane smoke test in a Podman container (first run downloads the image + sky130 PDK)
-	$(PD_VENV)/bin/librelane --dockerized --smoke-test
+	$(LIBRELANE) --smoke-test
 
 clean:  ## Remove simulation build outputs
 	find . \( -path ./$(VENV) -o -path ./$(PD_VENV) \) -prune -o \( -name sim_build -o -name __pycache__ -o -name .pytest_cache \) -type d -print0 | xargs -0 rm -rf
