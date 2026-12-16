@@ -46,4 +46,17 @@ One entry per decision: date, decision, alternatives considered, reason. Every d
 - **Reason:** Accepted by Verilator, Icarus (`-g2012`) and Yosys. Sync reset maps to `$_SDFFE_` cells cleanly. A single clock means no CDC.
 - **Open:** confirm that `enum` in FSMs is accepted by Yosys when `risk_unit` is written (fallback: `localparam` states).
 
+### D006 — 2026-12-16 — Run LibreLane in rootless Podman with a scoped SELinux override
+- **Decision:**
+  - Run LibreLane 3.0.x in its own venv (`.venv-pd`) using `--dockerized` with rootless Podman.
+  - Disable SELinux labeling **only for these containers**, via `pd/librelane/containers.conf` passed through `CONTAINERS_CONF_OVERRIDE` (the Makefile's `LIBRELANE` variable).
+- **Alternatives:**
+  - Nix install: needs a system-wide daemon and root.
+  - Docker: not installed, and it would need a root daemon.
+  - Relabeling home-directory folders for container access: a broader and longer-lived change.
+  - Disabling SELinux labeling globally in the user's Podman config: affects every container.
+- **Reason:** LibreLane bind-mounts `$HOME` and the PDK root into its container. On SELinux-enforcing hosts, rootless containers can't read those files (`--pdk-root ... is not readable`). The scoped override fixes that without changing system policy or other containers.
+- **Rule:** always invoke LibreLane through `$(LIBRELANE)` / make targets so the override applies.
+- **Open:** the first full smoke test still needs the sky130 PDK download (via ciel) to complete on a stable network.
+
 <!-- Next decisions to freeze in P1: E_tot definition (Σenv² vs Σenv), the SHAFT_INC latch rule, and the FSM transition table. -->
